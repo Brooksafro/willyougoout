@@ -1,0 +1,541 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            #24060b 0%,
+            #0d0204 35%,
+            #030303 75%
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.popcorn {
+    position: fixed;
+
+    width: 230px;
+    height: 230px;
+
+    object-fit: contain;
+
+    z-index: 1;
+    pointer-events: none;
+
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+
+    animation: popcornFloat 3s ease-in-out infinite;
+}
+
+
+/* Left popcorn - MIRRORED */
+
+.leftPopcorn {
+    left: 3%;
+    top: 50%;
+
+    transform: translateY(-50%) scaleX(-1);
+}
+
+
+/* Right popcorn */
+
+.rightPopcorn {
+    right: 3%;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+
+/* Floating animation */
+
+@keyframes popcornFloat {
+
+    0%,
+    100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -12px;
+    }
+}
+
+
+/* Phone */
+
+@media (max-width: 700px) {
+
+    .popcorn {
+        width: 115px;
+        height: 115px;
+    }
+
+    .leftPopcorn {
+        left: 0;
+        top: 15%;
+
+        transform: scaleX(-1);
+    }
+
+    .rightPopcorn {
+        right: 0;
+        top: 15%;
+    }
+}
+
+/* =================================
+   MAIN
+================================= */
+
+.container {
+    width: 92%;
+    max-width: 850px;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =================================
+   QUESTION
+================================= */
+
+.question {
+    .question {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+    width: 100%;
+
+    padding: 24px 20px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b8001f,
+            #ff1744
+        );
+
+    box-shadow:
+        0 10px 35px rgba(255, 23, 68, 0.35);
+
+    margin-bottom: 30px;
+
+    animation: questionGlow 3s ease-in-out infinite alternate;
+}
+
+.question h1 {
+    margin: 0;
+
+    font-size: clamp(27px, 6vw, 48px);
+
+    font-weight: 900;
+
+    letter-spacing: 0.5px;
+
+    text-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =================================
+   PICTURE
+================================= */
+
+.picture {
+    width: min(72vw, 350px);
+    height: min(55vw, 280px);
+
+    margin: 0 auto 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+
+    overflow: visible;
+
+    animation: float 3s ease-in-out infinite;
+}
+
+.picture img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: transparent;
+
+    filter:
+        drop-shadow(0 15px 20px rgba(0, 0, 0, 0.7));
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+.buttons {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+
+    min-height: 80px;
+}
+
+button {
+    width: 155px;
+    height: 68px;
+
+    border: none;
+
+    border-radius: 17px;
+
+    color: white;
+
+    font-size: 25px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+
+    touch-action: manipulation;
+
+    user-select: none;
+}
+
+
+/* YES */
+
+#yesButton {
+    background:
+        linear-gradient(
+            135deg,
+            #00a83b,
+            #00e676
+        );
+
+    box-shadow:
+        0 7px 0 #006d27,
+        0 12px 30px rgba(0, 230, 118, 0.3);
+}
+
+#yesButton:hover {
+    transform: translateY(-4px) scale(1.05);
+
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 10px 0 #006d27,
+        0 18px 40px rgba(0, 230, 118, 0.5);
+}
+
+#yesButton:active {
+    transform: translateY(4px);
+}
+
+
+/* NO */
+
+#noButton {
+    background:
+        linear-gradient(
+            135deg,
+            #d00000,
+            #ff1744
+        );
+
+    box-shadow:
+        0 7px 0 #7f0000,
+        0 12px 30px rgba(255, 23, 68, 0.3);
+
+    position: relative;
+}
+
+#noButton:hover {
+    filter: brightness(1.12);
+}
+
+
+/* =================================
+   MESSAGE
+================================= */
+
+#message {
+    min-height: 30px;
+
+    margin-top: 25px;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    color: #ff8a9b;
+
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+}
+
+#message.show {
+    opacity: 1;
+}
+
+
+/* =================================
+   FLOATING HEARTS
+================================= */
+
+.hearts {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+
+    bottom: -50px;
+
+    font-size: 20px;
+
+    opacity: 0.15;
+
+    animation: heartFloat linear infinite;
+}
+
+
+/* =================================
+   SUCCESS SCREEN
+================================= */
+
+.successScreen {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    background:
+        radial-gradient(
+            circle,
+            #35000b,
+            #090000 70%
+        );
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+}
+
+.successScreen.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.successContent {
+    text-align: center;
+
+    animation: successPop 0.7s ease;
+}
+
+.successEmoji {
+    font-size: 90px;
+
+    animation: heartBeat 1s infinite;
+}
+
+.successContent h1 {
+    margin: 15px 0;
+
+    font-size: clamp(45px, 10vw, 85px);
+
+    color: #ff1744;
+
+    text-shadow:
+        0 0 20px rgba(255, 23, 68, 0.7);
+}
+
+.successContent p {
+    font-size: clamp(22px, 5vw, 32px);
+
+    color: white;
+}
+
+
+/* =================================
+   CONFETTI
+================================= */
+
+.confetti {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes questionGlow {
+
+    from {
+        box-shadow:
+            0 10px 30px rgba(255, 23, 68, 0.25);
+    }
+
+    to {
+        box-shadow:
+            0 10px 45px rgba(255, 23, 68, 0.55);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes heartFloat {
+
+    from {
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+    }
+}
+
+@keyframes successPop {
+
+    0% {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+
+/* =================================
+   PHONE
+================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .question {
+        padding: 20px 15px;
+
+        margin-bottom: 20px;
+    }
+
+    .picture {
+        width: 75vw;
+        height: 52vw;
+
+        max-height: 260px;
+
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        gap: 18px;
+    }
+
+    button {
+        width: 135px;
+        height: 60px;
+
+        font-size: 22px;
+    }
+
+    #message {
+        font-size: 16px;
+    }
+}
